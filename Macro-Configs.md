@@ -2,7 +2,7 @@ Macros can contain config values that can be rendered in the settings tab. These
 
 **For Lua macros:**
 ```lua
---[[
+--[=====[
 [[SND Metadata]]
 author: croizat
 version: 1.0.0
@@ -33,7 +33,7 @@ configs:
     type: string
     required: false
 [[End Metadata]]
-]]
+--]=====]
 
 local loopCount = Config.Get("loopCount")
 local targetQuality = Config.Get("targetQuality")

@@ -1,44 +1,106 @@
-Both native macros and scripts can be run at any time, via the UI or via command, but they can also be set to run on certain [Trigger Events](https://github.com/Jaksuhn/SomethingNeedDoing/blob/05b8780130cb62835222318f7cef0ced04d4f8a0/SomethingNeedDoing/Core/Enums.cs#L57-L70). These come in two forms, macro-level trigger events and function-level trigger events. Macro-level trigger events are assigned in the metadata of a macro and mean the entire macro will be run when whatever selected event is triggered. Function-level trigger events are exclusive to non native macros and will trigger an individual function only while a script is running. They can be made by starting the name of the function with the name of the trigger event you'd like to subscribe to.
+# Trigger Events
 
-As a small example, the following script will print "loop counter: x" in chat where x is a number from 1-5. While it is doing that, if you happen to change territories it will print a notification in chat.
+Both native macros and Lua scripts can be run at any time via the UI or commands, but they can also be set to run automatically on certain **Trigger Events**. These come in two forms:
+
+## Macro-Level Trigger Events
+
+Macro-level trigger events are assigned in the metadata of a macro and cause the **entire macro** to be executed when the selected event occurs.
+
+### Available Trigger Events
+
+See the auto-generated docs inside the plugin
+
+## Function-Level Trigger Events
+
+Function-level trigger events are exclusive to Lua scripts and will trigger an **individual function** while the script is running. They are created by naming functions with the trigger event name as a prefix.
+
+### Function Naming Convention
+
+Functions must start with the trigger event name (case-insensitive):
+
 ```lua
-function loop()
-    for i = 1, 5 do
-        yield("/e loop counter: ".. i)
-        yield("/wait " .. 1)
+function OnTerritoryChange()
+    -- This function will be called when territory changes
+    print("Territory changed!")
+end
+
+function OnCombatStart()
+    -- This function will be called when combat starts
+    print("Combat started!")
+end
+```
+
+### OnAddonEvent Function Naming
+
+For addon events, the function name must follow this pattern:
+
+```
+OnAddonEvent_AddonName_EventType
+```
+
+Example:
+
+```lua
+function OnAddonEvent_SelectYesno_PostSetup()
+    -- This function will be called when the SelectYesno addon's PostSetup event fires
+    print("Yes/No dialog appeared!")
+end
+```
+
+### Function Name Flexibility
+
+The function name must _start with_ the trigger event name but doesn't have to be exactly that, allowing for descriptive function names:
+
+```lua
+function OnTerritoryChange_CheckForDiadem()
+    -- This function will still be triggered by OnTerritoryChange
+    if TriggerData.territoryType == 901 then
+        print("Entered Diadem!")
     end
 end
-
-function OnTerritoryChange() -- This will be automatically called only while the script is running!
-    yield("/e changed territory!")
-end
-
-loop()
 ```
 
-`OnAddonEvent` works similarly, but the name must also include the addon's name and event type you'd wish to subscribe to, such as:
+## TriggerData Access
 
-```lua
-function OnAddonEvent_SelectYesno_PostSetup
-    -- your code here
-end
-```
+When a trigger event occurs, you get access to the `TriggerData` table, which contains:
 
-The function name must *start with* the trigger event name but it does not have to only be that, so as to allow clear function names.
+- **eventType** - The type of trigger event that fired
+- **timestamp** - When the event occurred
+- **Additional properties** - Varies by event type
 
-```lua
-function OnTerritoryChange_CheckForDiadem
-    -- your code here
-end
-```
+### Event-Specific Data
 
-When a trigger event occurs, you also get access to the `TriggerData` table, which has an `eventType` property, a `timestamp` property, and the kvps based on the args provided to the c# function.
+Different trigger events provide different data in `TriggerData`:
 
 ```lua
 function OnTerritoryChange()
     local changeTime = TriggerData.timestamp
-    if TriggerData.territoryId then
-        print("Territory changed to", TriggerData.territoryId, "at", changeTime)
-    end
+    local territoryId = TriggerData.territoryType
+    print("Territory changed to", territoryId, "at", changeTime)
+end
+
+function OnChatMessage()
+    local messageType = TriggerData.type
+    local sender = TriggerData.sender
+    local message = TriggerData.message
+    print("Chat:", messageType, "from", sender, ":", message)
+end
+```
+
+## Important Limitations
+
+### ⚠️ No Yielding in Function-Level Triggers
+
+Function-level trigger functions **cannot use `yield()`**. As a workaround, you can use the `Engines` module to call another engine, in this case the native, but doing so executes the command immediately, meaning `waits` are not possible. This is a fundamental problem of triggers sharing state with the main macro, and it's either have one or the other.
+
+```lua
+-- ❌ WRONG
+function OnTerritoryChange()
+    yield("/e Territory changed!")  -- This will fail!
+end
+
+-- ✅ CORRECT
+function OnTerritoryChange()
+    Engines.Native.Run("/e Territory changed!")
 end
 ```

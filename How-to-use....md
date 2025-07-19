@@ -3,6 +3,7 @@ This is kinda just a place for us to write guides to help each other with common
 
 ## How to read node text
 <details> <summary><strong>Click me for details!</strong></summary>
+
 - Open a Ui Debugger  
   - This can be done by a couple of different methods, but I'm just going to suggest using the build in one from dalamud.    
   - Type in the command `/xldata` -> Go to the "Addon Inspector" tab on the left.   

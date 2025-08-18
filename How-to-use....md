@@ -101,6 +101,13 @@ Here's a couple of default templates you can use for a quick copy/paste into you
     min: 0
     max: 100
 ```
+```lua
+  inputInt:
+    default:
+    description:
+    min:
+    max:
+```
 <img width="747" height="76" alt="image" src="https://github.com/user-attachments/assets/091d1264-c7f9-4a77-bcf4-b6a6239906ad" />
 
 ```lua
@@ -110,6 +117,13 @@ Here's a couple of default templates you can use for a quick copy/paste into you
     min: 0.0
     max: 6.9
 ```
+```lua
+  inputFloat/Double:
+    default:
+    description:
+    min:
+    max:
+```
 <img width="426" height="75" alt="image" src="https://github.com/user-attachments/assets/c32a9b66-c55a-48d8-8cda-d95a2508d11e" />
 
 ### Bool
@@ -117,6 +131,11 @@ Here's a couple of default templates you can use for a quick copy/paste into you
   boolInput:
     default: true
     description: "I'm just a fancy little checkmark"
+```
+```lua
+  boolInput:
+    default: true
+    description:
 ```
 <img width="279" height="76" alt="image" src="https://github.com/user-attachments/assets/b5ada697-8915-472b-904b-9d4f7f76a198" />
 
@@ -136,6 +155,13 @@ Both have their use cases.
     choices: ["Culinarian", "Alchemist", "Carpenter"]
     is_choice: true
 ```
+```lua
+  jobDropdownList:
+    description: 
+    type: list
+    is_choice: true
+    choices: []
+```
 <img width="285" height="143" alt="image" src="https://github.com/user-attachments/assets/cf1f1f62-2a0e-42e8-ab8b-84237131447c" />
 
 
@@ -144,6 +170,12 @@ Both have their use cases.
   jobInputList:
     description: input what jobs you would like to do  |  
                  Press enter to add entries to the list
+    type: list
+    choices: []
+```
+```lua
+  jobInputList:
+    description:
     type: list
     choices: []
 ```

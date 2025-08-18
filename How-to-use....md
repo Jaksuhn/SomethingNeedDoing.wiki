@@ -51,8 +51,8 @@ configs:
     description: "I'm just a fancy little checkmark"
   jobDropdownList:
     description: Class selection dropdown
-    choices: ["Culinarian", "Alchemist", "Carpenter"]
     is_choice: true
+    choices: ["Culinarian", "Alchemist", "Carpenter"]
   jobInputList:
     description: input what jobs you would like to do  |  
                  Press enter to add entries to the list

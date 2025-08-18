@@ -151,7 +151,6 @@ Both have their use cases.
 ```lua
   jobDropdownList:
     description: Class selection dropdown
-    type: list
     choices: ["Culinarian", "Alchemist", "Carpenter"]
     is_choice: true
 ```
@@ -169,12 +168,13 @@ Both have their use cases.
   jobInputList:
     description: input what jobs you would like to do  |  
                  Press enter to add entries to the list
-    type: list
+    is_choice: false
     choices: []
 ```
 ```lua
   jobInputList:
     description:
+    is_choice: false
     choices: []
 ```
 <img width="555" height="162" alt="image" src="https://github.com/user-attachments/assets/8175bf92-2d15-4ffe-a8a3-17369fbfe388" />

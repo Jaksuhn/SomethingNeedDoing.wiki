@@ -158,7 +158,6 @@ Both have their use cases.
 ```lua
   jobDropdownList:
     description: 
-    type: list
     is_choice: true
     choices: []
 ```
@@ -176,7 +175,6 @@ Both have their use cases.
 ```lua
   jobInputList:
     description:
-    type: list
     choices: []
 ```
 <img width="555" height="162" alt="image" src="https://github.com/user-attachments/assets/8175bf92-2d15-4ffe-a8a3-17369fbfe388" />

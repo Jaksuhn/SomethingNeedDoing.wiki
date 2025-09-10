@@ -195,6 +195,7 @@ options   = Config.Get("jobInputList")
 ## Callbacks and How to use them (Stolen from Wayback Machine)
 <details> <summary><strong>Click me for details!</strong></summary>
 NOTE: Pulled from prior notes - Images are likely broken and will need to be re-added.
+
 Alright, this is a lot to explain in itself so bear with me as I try to explain this.
 
 Disclaimer. These can crash your game if you try and fire/activate it while that addon isn't active. No

@@ -4,6 +4,7 @@ Community-maintained scripts for Final Fantasy XIV using Something Need Doing (S
 
 - [Aniane](https://github.com/ladyredxiv/aniane_SND) - Occult Crescent, Phantom Jobs, and experimental automation.
 - [baanderson40](https://github.com/baanderson40/SND_Scripts) - FATEs, dungeons, crafting, gathering, hunts, PvP, MGP, and Cosmic Exploration.
+- [CensoredFFXIV](https://github.com/CensoredFFXIV/snd-scripts/tree/main) - General-purpose SND automation scripts and utilities.
 - [Dhog](https://github.com/McVaxius/dhogsbreakfeast) - Dungeon automation, multiboxing, gathering, and Gold Saucer activities.
 - [Erisen](https://github.com/Erisen8974/snd_scripts) - Crafting, questing, inventory management, squadrons, and tomestone farming.
 - [Minnu](https://github.com/MinnuVerse/SnD) - Crafting, fishing, scrip farming, Cosmic Exploration, and daily/weekly activities.
